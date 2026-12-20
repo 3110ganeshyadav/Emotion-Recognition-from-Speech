@@ -1,0 +1,9 @@
+{% extends "layout.html" %}{% block input %}
+<div class="audio-source">
+<label for="audio" class="subhead" style="margin:0">Upload speech audio</label><input type="file" id="audio" accept=".wav,.flac,.ogg,audio/wav,audio/flac,audio/ogg"><p class="hint" style="margin:0">WAV, FLAC or Ogg · up to 10 MB</p>
+</div>
+<p class="subhead">Or record a new clip</p><div class="button-row" style="margin-top:0"><button class="secondary" id="record">Start microphone</button><button class="secondary" id="stop" disabled>Stop recording</button></div>
+<p id="rec-status" class="rec-status" role="status">Microphone stays off until you start recording.</p>
+<canvas id="wave" class="audio-wave" width="640" height="140" aria-label="Waveform preview"></canvas><audio id="player" class="audio-player" controls hidden></audio>
+<button class="primary" id="analyze" style="width:100%" disabled>Analyze recording</button><p class="hint">The model analyzes up to three seconds after the first half-second, matching the training notebook. Record at least four seconds of speech for best alignment.</p>
+{% endblock %}

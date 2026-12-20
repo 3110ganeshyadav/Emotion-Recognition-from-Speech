@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ name }} | Ganesh Yadav</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ theme }}">
+<header class="topbar"><a class="brand" href="/"><span class="brandmark">{{ symbol }}</span>{{ name }}</a><nav><a href="#workspace">Workspace</a><a href="#model">Model details</a></nav><span class="byline">Ganesh Yadav · CodeAlpha</span></header>
+<main>
+<section class="hero"><div class="intro"><p class="kicker">{{ category }}</p><h1>{{ heading }}</h1><p>{{ description }}</p></div><div class="hero-info"><span class="status-dot"></span> Original trained model <strong>{{ architecture }}</strong><small>{{ dataset }}</small></div></section>
+<div class="notice" role="note">{{ notice }}</div>
+<div class="workspace" id="workspace">
+<section class="panel input-panel"><div class="panel-title"><h2>{{ input_title }}</h2><p>{{ input_subtitle }}</p></div>{% block input %}{% endblock %}</section>
+<section class="panel result-panel" aria-live="polite"><div class="panel-title"><h2>{{ result_title }}</h2><p>{{ result_subtitle }}</p></div><div id="result" class="empty-state"><div class="empty-icon">{{ symbol }}</div><h3>Ready when you are</h3><p>{{ empty_text }}</p></div><div id="error" role="alert" class="error" hidden></div></section>
+</div>
+<section class="model" id="model"><div><p class="kicker">MODEL CARD</p><h2>Under the hood</h2><p>{{ model_summary }}</p></div><div class="metrics">{% for value, label in metrics %}<div class="metric"><strong>{{ value }}</strong><small>{{ label }}</small></div>{% endfor %}</div><p class="model-note">{{ model_note }}</p></section>
+</main><footer><span>{{ name }} · Ganesh Yadav</span><span>CodeAlpha Machine Learning Internship · Educational demo</span></footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
