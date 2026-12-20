@@ -1,125 +1,54 @@
-# 🎤 Emotion Recognition from Speech Using Deep Learning
+# VoiceSense AI · Speech Expression Recognition
 
-## CodeAlpha Machine Learning Internship Project
+**Ganesh Yadav — CodeAlpha Machine Learning Internship**
 
-### 👨‍💻 Developed By
-Ganesh Yadav
+An educational browser application using the original CNN-LSTM model trained on acted RAVDESS speech. It classifies audio into eight dataset expression categories. The original Keras model and training notebook are unchanged.
 
----
+## Features
 
-## 📌 Project Overview
+- Microphone capture in the browser, up to ten seconds, with PCM WAV encoding
+- WAV, FLAC or Ogg file upload, audio playback and waveform preview where the browser supports decoding
+- Original MFCC feature extraction, model classification and eight score bars
+- Clear input validation, model limitations and responsive workspace
+- No external inference API or API key; input stays within the local application and is not saved to disk
 
-This project recognizes human emotions from speech using audio processing and deep learning techniques.
+## Run locally
 
-The RAVDESS Speech Emotion Recognition dataset is used to extract MFCC features from speech recordings. A CNN-LSTM model is then trained to classify different emotions.
+Use Python 3.11 or 3.12. From the repository root:
+```bash
+python -m venv .venv
+```
+Activate: Windows PowerShell `.venv\Scripts\Activate.ps1`; Windows CMD `.venv\Scripts\activate.bat`; macOS/Linux `source .venv/bin/activate`.
 
----
+```bash
+python -m pip install -r requirements-app.txt
+python app.py
+```
+Open **http://127.0.0.1:8003** and allow microphone access when prompted. Microphone access requires localhost or HTTPS. Recording is optional; upload a WAV file instead. Choose a clear clip around four seconds long. Only use recordings of yourself or consenting speakers.
 
-## 🎯 Objective
+## Reproducible inference schema
 
-The objective of this project is to build a Deep Learning model capable of identifying emotions from speech audio.
+- Dataset: RAVDESS speech, 1,440 recordings, 24 actors.
+- Read 3 seconds after a 0.5-second offset. Convert to mono and resample to 22,050 Hz.
+- Extract 40 MFCCs, pad/truncate to 130 time frames and transpose to input shape (1,130,40).
+- Original CNN-LSTM output labels are ordered by scikit-learn LabelEncoder: angry, calm, disgust, fearful, happy, neutral, sad, surprised.
+- Original README listed 66.32% test accuracy (loss 1.0907); the saved notebook output instead reports 71.53% (loss 0.9786). These historical results disagree, and neither has been independently reproduced against the saved model here. The notebook also uses the test split during validation.
+- Acted RAVDESS speech is not the same as ordinary, spontaneous speech. This model cannot infer someone's true emotions, mental state or intent. Do not use it in employment, education, healthcare or consequential decisions. Scores are model category scores only.
 
----
+## Project files
 
-## 🛠️ Technologies Used
+- `app.py`: Flask endpoints and original feature extraction, model inference.
+- `templates/`, `static/`: recording, upload, playback, waveform and result UI.
+- `emotion_recognition_model.keras`: original trained model.
+- `Emotion_Recognition_from_Speech.ipynb`: original project notebook.
+- `requirements-app.txt`: TensorFlow 2.20, librosa 0.11 and audio dependencies.
+- `tests/test_app.py`: MFCC shape, silence rejection, actual model inference with a synthetic waveform (pipeline test, not emotion accuracy).
 
-- Python
-- TensorFlow
-- Keras
-- Librosa
-- NumPy
-- Pandas
-- Scikit-learn
-- Matplotlib
-- Seaborn
-- Google Colab
+Run tests:
+```bash
+python -m unittest discover -s tests -v
+```
 
----
+Future research: split by actor rather than clip, use a separate validation set and evaluate on consented independent data. Do not present speech expression recognition as psychological assessment.
 
-## 🎵 Dataset
-
-The project uses the RAVDESS Speech Emotion Recognition dataset.
-
-The dataset contains 1,440 speech recordings from 24 actors.
-
-### Emotion Classes
-
-- Neutral
-- Calm
-- Happy
-- Sad
-- Angry
-- Fearful
-- Disgust
-- Surprised
-
----
-
-## 🎧 Feature Extraction
-
-MFCC (Mel-Frequency Cepstral Coefficients) features are extracted from the speech recordings.
-
-The temporal structure of the MFCC features is preserved so that the CNN-LSTM model can learn patterns from the speech sequence.
-
----
-
-## 🧠 Model Architecture
-
-The project uses a hybrid CNN-LSTM architecture.
-
-### CNN Layers
-Used to learn important patterns from MFCC features.
-
-### LSTM Layer
-Used to learn sequential patterns from speech features.
-
-### Dense Layer
-Used for final classification.
-
-### Output Layer
-Contains 8 neurons representing the eight emotion classes.
-
----
-
-## ⚙️ Project Workflow
-
-1. Download RAVDESS dataset
-2. Extract audio files
-3. Identify emotion labels
-4. Extract MFCC features
-5. Encode emotion labels
-6. Split data into training and testing sets
-7. Build CNN-LSTM model
-8. Train the model
-9. Evaluate model performance
-10. Generate predictions
-11. Generate classification report and confusion matrix
-12. Save the trained model
-
----
-
-## 📊 Model Performance
-
-| Metric | Result |
-|---|---:|
-| Test Accuracy | **66.32%** |
-| Test Loss | **1.0907** |
-| Model | **CNN-LSTM** |
-| Features | **MFCC** |
-| Emotion Classes | **8** |
-
----
-
-## 💾 Saved Model
-
-The trained model is saved as:
-
-`emotion_recognition_model.keras`
-
----
-
-## 👨‍💻 Author
-
-**Ganesh Yadav**
-
-CodeAlpha Machine Learning Internship Project
+Original project: Ganesh Yadav | CodeAlpha Machine Learning Internship.

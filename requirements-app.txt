@@ -1,0 +1,5 @@
+Flask>=3.0,<4
+tensorflow==2.20.0
+numpy>=1.26,<3
+librosa==0.11.0
+soundfile>=0.12,<1
