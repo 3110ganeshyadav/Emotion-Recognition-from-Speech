@@ -1,6 +1,13 @@
 # VoiceSense AI
 Speech expression recognition · Ganesh Yadav · CodeAlpha Machine Learning
 
+
+## Demo preview
+
+![VoiceSense AI showing an example speech classification](docs/demo.jpg)
+
+Download or clone this repository and open `START_HERE.html` locally to try the offline demo. The screenshot shows sample data, not a live production service.
+
 ## Quick start
 
 1. On Windows, right-click the ZIP and select **Extract All**.
